@@ -1,0 +1,32 @@
+
+{% extends 'layout.html' %}
+
+{% block title %}
+Tweet App
+{% endblock %}
+
+{% block content %}
+<h1 class="text-center mt-4">Welcome to our Tweeter</h1>
+
+<div class="container mt-5">
+  <form method="post" action="{% url 'login' %}" class="col-6 mx-auto card p-3 shadow-lg">
+    {% csrf_token %}
+    <h2>Login</h2>
+    <hr>
+
+    <div class="mb-3">
+      <label class="form-label">Username</label>
+      <input type="text" name="username" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Password</label>
+      <input type="password" name="password" class="form-control" required>
+    </div>
+
+    <p>Don't have account <a href="{% url 'register' %}">Register</a></p>
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+</div>
+
+{% endblock %}
